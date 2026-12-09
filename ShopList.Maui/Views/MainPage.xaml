@@ -6,6 +6,9 @@
              x:Class="ShopList.Maui.Views.MainPage"
              Title="Lista de Compras">
 
+    <ContentPage.BindingContext>
+        <viewmodels:MainViewModel/>
+    </ContentPage.BindingContext>
     <Grid
         Padding="8">
         <CollectionView
@@ -15,41 +18,63 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate
                     x:DataType="{x:Type models:ShopListItem}">
-                    <Border
-                            Stroke="#512BD4"
-                        StrokeThickness="1">
 
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="10"/>
-                        </Border.StrokeShape>
-                        <Grid
-                            ColumnDefinitions="*,Auto,Auto">
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItem
+                                Text="Eliminar"
+                                BackgroundColor="IndianRed"
+                                Command="{Binding Path=BindingContext.DeleteItemCommand,
+                                Source={RelativeSource Mode=FindAncestor,
+                                  AncestorType={x:Type CollectionView}}}"
+                                CommandParameter="{Binding}"/>
+                        </SwipeView.RightItems>
 
-                        <Label
-                                Grid.Column="0"
-                                Text="{x:Binding Path=Nombre}"
-                                VerticalOptions="Center"/>
-                        <Label
-                                Grid.Column="1"
-                                Text="{Binding Path=Cantidad}"
-                                VerticalOptions="Center"/>
+                        <Border
+         Stroke="#512BD4"
+     StrokeThickness="1">
 
-                        <CheckBox
-                                Grid.Column="2"
-                                IsChecked="{Binding Path= Compredo}"/>
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10"/>
+                            </Border.StrokeShape>
+                            <Grid
+         ColumnDefinitions="*,Auto,Auto">
+
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer
+                 Command="{Binding 
+                     Path=BindingContext.ShowItemDetailFormCommand,
+                     Source={RelativeSource Mode=FindAncestor,
+                     AncestorType={x:Type CollectionView}}}"
+                 CommandParameter="{Binding}"/>
+                                </Grid.GestureRecognizers>
+
+                                <Label
+                                     Grid.Column="0"
+                                     Text="{x:Binding Path=Nombre}"
+                                     VerticalOptions="Center"/>  
+                                <Label
+                                      Grid.Column="1"
+                                       Text="{Binding Path=Cantidad}"
+                                        VerticalOptions="Center"/>
+
+                                <CheckBox
+                                     Grid.Column="2"
+                                    IsChecked="{Binding Path= Comprado}"/>
 
 
-                    </Grid>
+                            </Grid>
                         </Border>
+                    </SwipeView>
 
-
+                   
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
 
         <Button
             Text="+"
-            Command="{Binding Path=ShowNewFormCommand}"
+            Command="{Binding Path=ShowNewForCommand}"
             WidthRequest="56"
             HeightRequest="56"
             FontSize="24"
